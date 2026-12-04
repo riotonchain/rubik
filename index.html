@@ -203,6 +203,11 @@
   .chip.active{background:var(--green);border-color:var(--green);color:#fff;box-shadow:3px 3px 0 rgba(236,238,227,.28)}
   .chip.active .cnt{color:#d7e6c8}
   .chip:focus-visible,.searchbox button:focus-visible,a.btn:focus-visible,button.btn:focus-visible,.fav-btn:focus-visible,.cont-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .chip svg{width:17px;height:17px;flex:none}
+  .catfilter{padding:26px 0 4px}
+  .catfilter .fgroup{margin-bottom:14px}
+  .ic-flag{fill:var(--ink);stroke:var(--ink)}
+  .rak-head .ric .ic-flag{fill:#17190f;stroke:#17190f}
 
   .toolbar{
     display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
@@ -730,6 +735,17 @@
     <h2>Katalog<span class="green">.</span></h2>
     <p class="cat-intro">Jelajahi per sumber — tiap arsip punya raknya sendiri.</p>
   </div>
+  <div class="catfilter wrap" id="catFilter" aria-label="Filter katalog">
+    <div class="fgroup">
+      <span class="flabel">Sumber</span>
+      <div class="chips" id="srcChips" role="group" aria-label="Filter sumber"></div>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Kategori</span>
+      <div class="chips" id="catFilterChips" role="group" aria-label="Filter kategori"></div>
+    </div>
+    <button class="reset" id="catResetBtn" type="button" hidden>Atur ulang</button>
+  </div>
   <div class="wrap" id="sourceSections"></div>
 </div>
 
@@ -752,7 +768,6 @@
       </svg>
     </div>
     <div class="stats" id="statsRow" role="list" aria-label="Statistik katalog"></div>
-    <p class="fineprint mono" id="verLine">RUBIK</p>
 
     <h2>Sumber <span class="green">asli</span></h2>
     <div class="src-links">
@@ -793,8 +808,9 @@
         <h3>PUNYA BACAAN BUAT DIBAGI?</h3>
         <p>Bantu tambah koleksi.</p>
       </div>
-      <a class="tg-text" href="https://t.me/dekatdere" target="_blank" rel="noopener">Kirim ke Telegram @dekatdere</a>
+      <span class="tg-text">Kirim ke Telegram <a href="https://t.me/dekatdere" target="_blank" rel="noopener">@dekatdere</a></span>
     </div>
+    <p class="fineprint mono" id="verLine">RUBIK</p>
   </div>
 </footer>
 
@@ -1035,11 +1051,11 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
 
   /* ---- kategori (kiri umum) ---- */
   var CAT_DEFS = {
-    anarkis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>', label: 'Anarkis' },
-    hijau: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>', label: 'Anarkis Hijau' },
-    marxis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5l6.5 6.5-2.8 2.8L11.2 6.3z"/><path d="M11.5 7.5L3.5 15.5"/></svg>', label: 'Marxis' },
-    zine: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>', label: 'Zine' },
-    feminis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M12 15v6"/><path d="M9 18h6"/></svg>', label: 'Feminis & Queer' }
+    anarkis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-flag" d="M6 3v18" stroke-width="2.2" stroke-linecap="round"/><path class="ic-flag" d="M7 4c3-2 5.5 2 8.5 0 2-1.3 3.3-1.2 4.7.2v8.4c-1.4-1.4-2.7-1.5-4.7-.2-3 2-5.5-2-8.5 0z"/></svg>', label: 'Anarkis' },
+    hijau: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5C11 3.5 4.5 9.5 4.5 19.5c10 0 16-6.5 16-16z" style="fill:#5CB733" stroke="#17190f" stroke-width="1.5" stroke-linejoin="round"/><path d="M4.5 19.5C9 14.5 13.5 10.5 19 5.5" fill="none" stroke="#17190f" stroke-width="1.6" stroke-linecap="round"/></svg>', label: 'Anarkis Hijau' },
+    marxis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" style="fill:#D32F2F" d="M12.5 3.5a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm3.2 2.3a7 7 0 1 0 0 13.4 7 7 0 0 0 0-13.4z"/><path style="fill:#D32F2F" d="M3.4 2.6l3.4 3.4-2.7 2.7-3.4-3.4z"/><path d="M6.2 7.4L16.8 18" stroke="#D32F2F" stroke-width="2.6" stroke-linecap="round"/></svg>', label: 'Marxis' },
+    zine: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 9.4L20 19" stroke="#17190f" stroke-width="4.4" stroke-linecap="round"/><path d="M8.6 9.4L20 19" stroke="#E8A100" stroke-width="2.4" stroke-linecap="round"/><path d="M8.6 14.6L20 5" stroke="#17190f" stroke-width="4.4" stroke-linecap="round"/><path d="M8.6 14.6L20 5" stroke="#E8A100" stroke-width="2.4" stroke-linecap="round"/><circle cx="5.8" cy="7" r="3" style="fill:#E8A100" stroke="#17190f" stroke-width="1.5"/><circle cx="5.8" cy="17" r="3" style="fill:#E8A100" stroke="#17190f" stroke-width="1.5"/></svg>', label: 'Zine' },
+    feminis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5.5" style="fill:#EC407A" stroke="#17190f" stroke-width="1.4"/><path d="M12 14v7" stroke="#17190f" stroke-width="4" stroke-linecap="round"/><path d="M12 14v7" stroke="#EC407A" stroke-width="2.2" stroke-linecap="round"/><path d="M8.5 17.5h7" stroke="#17190f" stroke-width="4" stroke-linecap="round"/><path d="M8.5 17.5h7" stroke="#EC407A" stroke-width="2.2" stroke-linecap="round"/></svg>', label: 'Feminis & Queer' }
   };
   var CAT_ORDER = ['anarkis', 'hijau', 'marxis', 'zine', 'feminis'];
   var catCounts = {};
@@ -1077,10 +1093,20 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
   /* ---- katalog pure sumber ---- */
   var sourceSections = document.getElementById('sourceSections');
   var srcShown = {};
+  var catFilter = { src: '', cat: '' };
+  function catMatch(it, k){
+    if (!k) return true;
+    if (k === 'feminis') return it.k === 'feminis' || isQueer(it);
+    return it.k === k;
+  }
   function renderSourceSections(){
     var html = '';
+    var anyShown = false;
     SOURCES.forEach(function(s){
-      var items = DATA.filter(function(it){ return it.s.indexOf(s) !== -1; }).sort(byTitle);
+      if (catFilter.src && catFilter.src !== s) return;
+      var items = DATA.filter(function(it){ return it.s.indexOf(s) !== -1 && catMatch(it, catFilter.cat); }).sort(byTitle);
+      if (!items.length) return;
+      anyShown = true;
       if (!srcShown[s]) srcShown[s] = 24;
       var show = items.slice(0, srcShown[s]);
       html += '<section class="src-section" data-src="' + esc(s) + '">' +
@@ -1093,8 +1119,56 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
       }
       html += '</section>';
     });
+    if (!anyShown){
+      html = '<div class="empty"><h3>Nggak ketemu</h3>' +
+        '<p>Tidak ada judul yang cocok dengan filter ini. Coba atur ulang filter.</p></div>';
+    }
     sourceSections.innerHTML = html;
   }
+
+  /* ---- filter katalog: sumber + kategori ---- */
+  var srcChipsEl = document.getElementById('srcChips');
+  var catFilterChipsEl = document.getElementById('catFilterChips');
+  var catResetBtn = document.getElementById('catResetBtn');
+  function buildCatFilterChips(){
+    var html = '<button type="button" class="chip' + (catFilter.src === '' ? ' active' : '') + '" data-fsrc="">Semua</button>';
+    SOURCES.forEach(function(s){
+      html += '<button type="button" class="chip' + (catFilter.src === s ? ' active' : '') + '" data-fsrc="' + esc(s) + '">' + esc(s) + '</button>';
+    });
+    srcChipsEl.innerHTML = html;
+    var html2 = '<button type="button" class="chip' + (catFilter.cat === '' ? ' active' : '') + '" data-fcat="">Semua</button>';
+    CAT_ORDER.forEach(function(k){
+      var d = CAT_DEFS[k];
+      html2 += '<button type="button" class="chip' + (catFilter.cat === k ? ' active' : '') + '" data-fcat="' + k + '">' + d.icon + ' ' + esc(d.label) + '</button>';
+    });
+    catFilterChipsEl.innerHTML = html2;
+    catResetBtn.hidden = !(catFilter.src || catFilter.cat);
+  }
+  document.getElementById('catFilter').addEventListener('click', function(e){
+    var sc = e.target.closest ? e.target.closest('[data-fsrc]') : null;
+    if (sc){
+      catFilter.src = sc.getAttribute('data-fsrc');
+      srcShown = {};
+      buildCatFilterChips();
+      renderSourceSections();
+      return;
+    }
+    var cc = e.target.closest ? e.target.closest('[data-fcat]') : null;
+    if (cc){
+      catFilter.cat = cc.getAttribute('data-fcat');
+      srcShown = {};
+      buildCatFilterChips();
+      renderSourceSections();
+      return;
+    }
+    if (e.target.closest && e.target.closest('#catResetBtn')){
+      catFilter.src = '';
+      catFilter.cat = '';
+      srcShown = {};
+      buildCatFilterChips();
+      renderSourceSections();
+    }
+  });
 
   /* ---- filtering ---- */
   function filtered(){
@@ -2039,6 +2113,7 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
   renderSearch();
   renderContinue();
   renderRaks();
+  buildCatFilterChips();
   renderSourceSections();
   syncHomeSections();
   syncLock();
