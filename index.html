@@ -206,7 +206,8 @@
   .chip svg{width:17px;height:17px;flex:none}
   .catfilter{padding:26px 0 4px}
   .catfilter .fgroup{margin-bottom:14px}
-  .ic-flag{fill:var(--ink);stroke:var(--ink)}
+  .ic-flag{fill:#17190f;stroke:#17190f}
+  html:not([data-theme="light"]) .ic-flag{stroke:#f2efe4}
   .rak-head .ric .ic-flag{fill:#17190f;stroke:#17190f}
 
   .toolbar{
@@ -340,11 +341,11 @@
   .contrib p{font-size:14.5px;color:var(--ink);margin-top:6px;max-width:560px}
   .tg-text{
     flex:none;font-size:19px;font-weight:800;color:var(--accent);
-    text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;
     padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;
   }
-  .tg-text:hover{color:var(--green-bright)}
-  .tg-text:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .tg-text a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+  .tg-text a:hover{color:var(--green-bright)}
+  .tg-text a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   .fineprint{margin-top:34px;font-size:13.5px;color:var(--ink-soft);max-width:760px}
   .fineprint + .fineprint{margin-top:8px}
 
@@ -1051,9 +1052,9 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
 
   /* ---- kategori (kiri umum) ---- */
   var CAT_DEFS = {
-    anarkis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-flag" d="M6 3v18" stroke-width="2.2" stroke-linecap="round"/><path class="ic-flag" d="M7 4c3-2 5.5 2 8.5 0 2-1.3 3.3-1.2 4.7.2v8.4c-1.4-1.4-2.7-1.5-4.7-.2-3 2-5.5-2-8.5 0z"/></svg>', label: 'Anarkis' },
+    anarkis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-flag" d="M6 3v18" stroke-width="2.2" stroke-linecap="round"/><path class="ic-flag" d="M7 4c3-2 5.5 2 8.5 0 2-1.3 3.3-1.2 4.7.2v8.4c-1.4-1.4-2.7-1.5-4.7-.2-3 2-5.5-2-8.5 0z" stroke-width="1.3"/></svg>', label: 'Anarkis' },
     hijau: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5C11 3.5 4.5 9.5 4.5 19.5c10 0 16-6.5 16-16z" style="fill:#5CB733" stroke="#17190f" stroke-width="1.5" stroke-linejoin="round"/><path d="M4.5 19.5C9 14.5 13.5 10.5 19 5.5" fill="none" stroke="#17190f" stroke-width="1.6" stroke-linecap="round"/></svg>', label: 'Anarkis Hijau' },
-    marxis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" style="fill:#D32F2F" d="M12.5 3.5a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm3.2 2.3a7 7 0 1 0 0 13.4 7 7 0 0 0 0-13.4z"/><path style="fill:#D32F2F" d="M3.4 2.6l3.4 3.4-2.7 2.7-3.4-3.4z"/><path d="M6.2 7.4L16.8 18" stroke="#D32F2F" stroke-width="2.6" stroke-linecap="round"/></svg>', label: 'Marxis' },
+    marxis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3 C 11 4.5, 5 10.5, 5.5 18.5 C 5.6 19.8, 6.5 20.8, 7.8 21 C 8.5 14.5, 12.5 8.5, 19.5 6 C 20 5, 19.8 3.8, 19 3 Z" style="fill:#D32F2F" stroke="#17190f" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 8 L16 18" stroke="#17190f" stroke-width="4.4" stroke-linecap="round"/><path d="M6 8 L16 18" stroke="#D32F2F" stroke-width="2.4" stroke-linecap="round"/><rect x="1.6" y="3.2" width="7" height="4.6" rx="1" transform="rotate(-45 5.1 5.5)" style="fill:#D32F2F" stroke="#17190f" stroke-width="1.4"/></svg>', label: 'Marxis' },
     zine: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 9.4L20 19" stroke="#17190f" stroke-width="4.4" stroke-linecap="round"/><path d="M8.6 9.4L20 19" stroke="#E8A100" stroke-width="2.4" stroke-linecap="round"/><path d="M8.6 14.6L20 5" stroke="#17190f" stroke-width="4.4" stroke-linecap="round"/><path d="M8.6 14.6L20 5" stroke="#E8A100" stroke-width="2.4" stroke-linecap="round"/><circle cx="5.8" cy="7" r="3" style="fill:#E8A100" stroke="#17190f" stroke-width="1.5"/><circle cx="5.8" cy="17" r="3" style="fill:#E8A100" stroke="#17190f" stroke-width="1.5"/></svg>', label: 'Zine' },
     feminis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5.5" style="fill:#EC407A" stroke="#17190f" stroke-width="1.4"/><path d="M12 14v7" stroke="#17190f" stroke-width="4" stroke-linecap="round"/><path d="M12 14v7" stroke="#EC407A" stroke-width="2.2" stroke-linecap="round"/><path d="M8.5 17.5h7" stroke="#17190f" stroke-width="4" stroke-linecap="round"/><path d="M8.5 17.5h7" stroke="#EC407A" stroke-width="2.2" stroke-linecap="round"/></svg>', label: 'Feminis & Queer' }
   };
