@@ -86,7 +86,7 @@
   }
   .hero-title .green{color:var(--accent)}
   #homeView{padding-top:5vh}
-  #homeView[hidden],#catalogView[hidden]{display:none}
+  #homeView[hidden],#catalogView[hidden],#aboutView[hidden]{display:none}
   .tagline{
     margin:14px auto 0;text-align:center;font-size:clamp(16px,2vw,19px);max-width:640px;color:var(--ink);
   }
@@ -150,9 +150,9 @@
   }
 
   /* ---------- TRENDING ---------- */
-  .trending{padding:38px 0 4px}
-  .trending[hidden]{display:none}
-  .trending h2{
+  .trending,.rak-block{padding:38px 0 4px}
+  .trending[hidden],.rak-block[hidden]{display:none}
+  .trending h2,.rak-block h2{
     font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;
     display:flex;align-items:center;gap:10px;
   }
@@ -611,6 +611,55 @@
   .lib-empty h3{font-size:22px;font-weight:900;text-transform:uppercase}
   .lib-empty p{color:var(--ink-soft);margin-top:8px;line-height:1.6}
 
+  /* ---------- HASIL CARI ---------- */
+  .search-results{padding:26px 0 4px}
+  .search-results[hidden]{display:none}
+
+  /* ---------- RAK PER KATEGORI ---------- */
+  .rak{padding:34px 0 4px}
+  .rak-head{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.2;
+  }
+  .rak-head .ric{
+    flex:none;width:42px;height:42px;border-radius:12px;background:var(--yellow);color:#17190f;
+    border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:3px 3px 0 var(--green);
+  }
+  .rak-head .ric svg{width:23px;height:23px}
+  .rak-head .cnt{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.08em;
+    color:var(--ink-soft);text-transform:none;
+  }
+  .rak .grid{margin-top:16px}
+
+  /* ---------- KATALOG PER SUMBER ---------- */
+  .src-section{padding:34px 0 4px}
+  .src-sec-head{
+    font-size:clamp(22px,3vw,30px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.1;
+  }
+  .src-sec-head .cnt{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;letter-spacing:.08em;
+    color:var(--ink-soft);text-transform:none;
+  }
+  .src-section .grid{margin-top:18px}
+
+  /* ---------- BANNER SLOGAN ---------- */
+  .slogan-art{margin-top:28px}
+  .slogan-art svg{display:block;width:100%;height:auto}
+
+  /* ---------- MINIMIZE PANEL READER ---------- */
+  .reader-tools-min{
+    flex:none;display:none;align-items:center;
+    padding:8px 20px;border-bottom:1.5px solid var(--rline);background:var(--rbg);
+  }
+  .reader.tools-min .reader-tools{display:none}
+  .reader.tools-min #readerNoteSlot{display:none}
+  .reader.tools-min .reader-tools-min{display:flex}
+
+  /* ---------- BADGE KATEGORI (IKON SVG) ---------- */
+  .badge svg{width:12px;height:12px;vertical-align:-2px}
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;scroll-behavior:auto!important}
     .card:hover,.src-card:hover{transform:none}
@@ -633,9 +682,8 @@
     <h1 class="hero-title">Rubik<span class="green">.</span></h1>
     <p class="tagline">Buku, zine, dan tulisan kiri lainnya dalam satu mesin pencarian. Unduh atau baca langsung di sini — tanpa pindah halaman, tanpa login. Pindaian lawas diproses ulang biar lebih readable.</p>
   </div>
-</div>
 
-<div class="searchwrap wrap">
+  <div class="searchwrap wrap">
   <form class="searchbox" id="searchForm" role="search">
     <span class="icon" aria-hidden="true">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16 L21.5 21.5"/></svg>
@@ -644,81 +692,66 @@
     <button type="submit">Cari</button>
   </form>
   <p class="search-hint">Coba: <kbd>Kropotkin</kbd> <kbd>Manifesto</kbd> <kbd>sindikalisme</kbd> <kbd>zine</kbd> — atau tekan <kbd>/</kbd> buat mengetik.</p>
+  <p><button class="reset" id="bmBtn" type="button">Bookmark</button></p>
+  </div>
+
+  <section class="search-results wrap" id="searchResults" hidden aria-label="Hasil pencarian">
+    <div class="grid" id="searchGrid"></div>
+    <div class="empty" id="searchEmpty" hidden>
+      <h3>Nggak ketemu</h3>
+      <p id="searchEmptyText">Tidak ada judul yang cocok. Coba kata kunci lain.</p>
+    </div>
+    <div class="more-row" id="searchMoreRow" hidden>
+      <button class="more-btn" id="searchMoreBtn" type="button">Muat lebih banyak</button>
+      <p class="more-note" id="searchMoreNote"></p>
+    </div>
+  </section>
+
+  <section class="trending wrap" id="trendingSection" aria-label="Trending">
+    <h2><span class="bar" aria-hidden="true"></span>Trending</h2>
+    <p class="trend-sub">Pilihan hari ini</p>
+    <div class="trend-row" id="trendRow"></div>
+  </section>
+
+  <section class="continue wrap" id="continueSection" hidden aria-label="Terakhir dibaca">
+    <h2><span class="bar" aria-hidden="true"></span>Terakhir dibaca</h2>
+    <div class="continue-grid" id="continueGrid"></div>
+  </section>
+
+  <section class="rak-block wrap" id="rakBlock" aria-label="Rak per kategori">
+    <h2><span class="bar" aria-hidden="true"></span>Rak</h2>
+    <p class="trend-sub">Telusuri per kategori</p>
+    <div id="rakWrap"></div>
+  </section>
 </div>
 
 <div id="catalogView" hidden>
   <div class="cat-head wrap">
     <h2>Katalog<span class="green">.</span></h2>
-    <p class="cat-intro">Jelajahi per kategori — udah tahu mau baca apa? Langsung ke Cari aja.</p>
+    <p class="cat-intro">Jelajahi per sumber — tiap arsip punya raknya sendiri.</p>
   </div>
-  <div class="wrap">
-    <div class="stats" id="statsRow" role="list" aria-label="Statistik katalog"></div>
-  </div>
+  <div class="wrap" id="sourceSections"></div>
+</div>
 
-<section class="trending wrap" id="trendingSection" aria-label="Trending">
-  <h2><span class="bar" aria-hidden="true"></span>Trending</h2>
-  <p class="trend-sub">Pilihan hari ini</p>
-  <div class="trend-row" id="trendRow"></div>
-</section>
-
-<section class="continue wrap" id="continueSection" hidden aria-label="Terakhir dibaca">
-  <h2><span class="bar" aria-hidden="true"></span>Terakhir dibaca</h2>
-  <div class="continue-grid" id="continueGrid"></div>
-</section>
-
-<section class="filters wrap" aria-label="Filter katalog">
-  <div class="fgroup">
-    <span class="flabel" id="lblSumber">Sumber</span>
-    <div class="chips" id="sourceChips" role="group" aria-labelledby="lblSumber"></div>
-  </div>
-  <div class="fgroup">
-    <span class="flabel" id="lblKategori">Kategori</span>
-    <div class="chips" id="catChips" role="group" aria-labelledby="lblKategori"></div>
-  </div>
-  <div class="fgroup">
-    <span class="flabel" id="lblJenis">Jenis</span>
-    <div class="chips" id="typeChips" role="group" aria-labelledby="lblJenis"></div>
-  </div>
-  <div class="fgroup">
-    <span class="flabel" id="lblRak">Rakku</span>
-    <div class="chips" id="collectionChips" role="group" aria-labelledby="lblRak"></div>
-  </div>
-  <div class="toolbar">
-    <p class="result-count" id="resultCount" aria-live="polite"></p>
-    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-      <button class="reset" id="bmBtn" type="button">Bookmark</button>
-      <button class="reset" id="resetBtn" type="button" hidden>Atur ulang filter</button>
-      <label class="sortwrap">Urutkan
-        <select id="sortSel" aria-label="Urutan judul">
-          <option value="az">Judul A–Z</option>
-          <option value="za">Judul Z–A</option>
-          <option value="author">Pengarang A–Z</option>
-        </select>
-      </label>
-    </div>
-  </div>
-</section>
-
-<main class="wrap">
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="emptyState" hidden>
-    <h3>Nggak ketemu</h3>
-    <p id="emptyText">Tidak ada judul yang cocok dengan pencarian dan filter ini. Coba kata kunci lain atau atur ulang filter.</p>
-  </div>
-  <div class="more-row" id="moreRow" hidden>
-    <button class="more-btn" id="moreBtn" type="button">Muat lebih banyak</button>
-    <p class="more-note" id="moreNote"></p>
-  </div>
-</main>
-
-<footer id="about">
+<footer id="aboutView" hidden>
   <div class="wrap">
     <h2>Tentang<span class="green">.</span></h2>
     <p class="fineprint">Bacaan kiri lintas tradisi — anarkisme, ekologi, marxisme — dihimpun dari arsip terbuka.</p>
-    <p class="fineprint">All resources should be free.</p>
-    <p class="fineprint">Unduh, sebarkan!</p>
-    <p class="fineprint">Isi milik penulis dan penerbit aslinya. Teks diambil dari berkas sumber; yang tak tersedia tampil sebagai pratinjau saja.</p>
-    <p class="fineprint">This site is currently hosted on GitHub Pages and will soon move to a .eth address.</p>
+    <div class="slogan-art" role="img" aria-label="All resources should be free. Unduh, sebarkan!">
+      <svg viewBox="0 0 640 250" aria-hidden="true">
+        <title>All resources should be free. Unduh, sebarkan!</title>
+        <rect x="8" y="8" width="624" height="234" rx="20" fill="#529A3D" stroke="#17190f" stroke-width="5"/>
+        <circle cx="560" cy="56" r="34" fill="#F3C300" stroke="#17190f" stroke-width="4"/>
+        <path d="M500 128l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#F3C300" stroke="#17190f" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M528 196c-2-24 12-40 34-44-2 24-14 40-34 44z" fill="#5CB733" stroke="#17190f" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M528 196c8-12 18-20 28-24" fill="none" stroke="#17190f" stroke-width="3" stroke-linecap="round"/>
+        <text x="36" y="98" font-family="Archivo, sans-serif" font-size="54" font-weight="900" fill="#ffffff">All resources</text>
+        <text x="36" y="156" font-family="Archivo, sans-serif" font-size="54" font-weight="900" fill="#ffffff">should be free.</text>
+        <rect x="36" y="178" width="312" height="46" rx="23" fill="#F3C300" stroke="#17190f" stroke-width="4"/>
+        <text x="192" y="209" text-anchor="middle" font-family="Archivo, sans-serif" font-size="26" font-weight="800" fill="#17190f">Unduh, sebarkan!</text>
+      </svg>
+    </div>
+    <div class="stats" id="statsRow" role="list" aria-label="Statistik katalog"></div>
     <p class="fineprint mono" id="verLine">RUBIK</p>
 
     <h2>Sumber <span class="green">asli</span></h2>
@@ -764,7 +797,6 @@
     </div>
   </div>
 </footer>
-</div>
 
 <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle" data-theme="light">
   <div class="reader-progress" aria-hidden="true"><i id="readerProgress"></i></div>
@@ -811,6 +843,18 @@
       <a class="tbtn" id="readerSource" href="#" target="_blank" rel="noopener">Sumber asli ↗</a>
       <a class="tbtn" id="readerDownload" href="#" target="_blank" rel="noopener">Unduh ↓</a>
     </div>
+    <div class="tgroup">
+      <button class="tbtn" id="readerMinBtn" type="button" aria-label="Sembunyikan panel kontrol">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
+        Sembunyikan
+      </button>
+    </div>
+  </div>
+  <div class="reader-tools-min" id="readerToolsMin">
+    <button class="tbtn" id="readerExpandBtn" type="button" aria-label="Tampilkan panel kontrol">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg>
+      Tampilkan panel
+    </button>
   </div>
   <div class="reader-body" id="readerBody">
     <div class="reader-loading" id="readerLoading">Memuat teks…</div>
@@ -873,7 +917,7 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
 (function(){
   "use strict";
   var PAGE = 60;
-  var state = { q:"", source:"", type:"", cat:"", collection:"", sort:"az", shown:PAGE };
+  var state = { q:"", shown:PAGE };
 
   /* ---------- penyimpanan lokal (favorit & progres baca) ---------- */
   var memStore = {};
@@ -913,8 +957,6 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     if (favs[i]) delete favs[i]; else favs[i] = 1;
     saveFavs();
     syncFavUI(i);
-    buildCollectionChips();
-    if (state.collection === 'fav') render();
     renderContinue();
   }
   function favCount(){ return Object.keys(favs).length; }
@@ -936,15 +978,14 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     applyTheme(next);
   });
 
-  var grid = document.getElementById('grid');
   DATA.forEach(function(it, i){ it.i = i; });
-  var emptyState = document.getElementById('emptyState');
-  var emptyText = document.getElementById('emptyText');
-  var resultCount = document.getElementById('resultCount');
-  var moreRow = document.getElementById('moreRow');
-  var moreBtn = document.getElementById('moreBtn');
-  var moreNote = document.getElementById('moreNote');
-  var resetBtn = document.getElementById('resetBtn');
+  var searchGrid = document.getElementById('searchGrid');
+  var searchEmpty = document.getElementById('searchEmpty');
+  var searchEmptyText = document.getElementById('searchEmptyText');
+  var searchMoreRow = document.getElementById('searchMoreRow');
+  var searchMoreBtn = document.getElementById('searchMoreBtn');
+  var searchMoreNote = document.getElementById('searchMoreNote');
+  var searchResults = document.getElementById('searchResults');
   var searchInput = document.getElementById('searchInput');
 
   function normType(t){
@@ -985,140 +1026,82 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
       ' judul · ' + SOURCES.length + ' sumber · vibe coded · ai agent works';
   })();
 
-  /* ---- chips ---- */
-  var typeCounts = {};
-  DATA.forEach(function(it){
-    var seen = {};
-    it.y.forEach(function(t){
-      var n = normType(t);
-      if (n && !seen[n]) { seen[n] = 1; typeCounts[n] = (typeCounts[n]||0) + 1; }
-    });
-  });
-  var TYPE_ORDER = ['Buku','Teks','Artikel','Zine','Selebaran','Majalah','Jurnal','Koran','Kliping','Berkala'];
-  var types = Object.keys(typeCounts).sort(function(a,b){
-    var ia = TYPE_ORDER.indexOf(a), ib = TYPE_ORDER.indexOf(b);
-    if (ia === -1) ia = 99; if (ib === -1) ib = 99;
-    return ia - ib || (a < b ? -1 : 1);
-  });
+  /* ---- urutan judul A-Z ---- */
+  function skey(s){ return (s||'').toLowerCase().replace(/^[^a-z0-9\u00c0-\u024f]+/, ''); }
+  function byTitle(a, b){
+    var x = skey(a.t), y = skey(b.t);
+    return x < y ? -1 : x > y ? 1 : 0;
+  }
 
-  function buildChips(container, values, counts, key){
-    var html = '<button type="button" class="chip' + (state[key] === '' ? ' active' : '') + '" data-v="">Semua</button>';
-    values.forEach(function(v){
-      html += '<button type="button" class="chip' + (state[key] === v ? ' active' : '') + '" data-v="' + esc(v) + '">' +
-        esc(v) + ' <span class="cnt">' + counts[v].toLocaleString('id-ID') + '</span></button>';
-    });
-    container.innerHTML = html;
-    var btns = container.querySelectorAll('.chip');
-    for (var i=0;i<btns.length;i++){
-      btns[i].addEventListener('click', function(){
-        state[key] = (state[key] === this.getAttribute('data-v')) ? '' : this.getAttribute('data-v');
-        state.shown = PAGE;
-        refreshChips();
-        render();
-      });
-    }
-  }
-  var srcCounts = {};
-  SOURCES.forEach(function(s){ srcCounts[s] = countSource(s); });
-  var sourceChipsEl = document.getElementById('sourceChips');
-  var typeChipsEl = document.getElementById('typeChips');
-  var collectionChipsEl = document.getElementById('collectionChips');
-  function buildCollectionChips(){
-    var defs = [
-      { v:'', label:'Semua', cnt:null },
-      { v:'fav', label:'Favoritku', cnt:favCount() },
-      { v:'recent', label:'Terakhir dibaca', cnt:recentCount() }
-    ];
-    var html = '';
-    defs.forEach(function(d){
-      html += '<button type="button" class="chip' + (state.collection === d.v ? ' active' : '') + '" data-v="' + d.v + '">' +
-        esc(d.label) + (d.cnt !== null ? ' <span class="cnt">' + d.cnt.toLocaleString('id-ID') + '</span>' : '') + '</button>';
-    });
-    collectionChipsEl.innerHTML = html;
-    var btns = collectionChipsEl.querySelectorAll('.chip');
-    for (var i=0;i<btns.length;i++){
-      btns[i].addEventListener('click', function(){
-        var v = this.getAttribute('data-v');
-        state.collection = (state.collection === v) ? '' : v;
-        state.shown = PAGE;
-        buildCollectionChips();
-        render();
-        syncNavFromCollection();
-      });
-    }
-  }
   /* ---- kategori (kiri umum) ---- */
   var CAT_DEFS = {
-    anarkis: { icon: '🏴', label: 'Anarkis' },
-    hijau: { icon: '🌿', label: 'Anarkis Hijau' },
-    marxis: { icon: '⚒️', label: 'Marxis' },
-    zine: { icon: '✂️', label: 'Zine' },
-    feminis: { icon: '♀️', label: 'Feminis' }
+    anarkis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>', label: 'Anarkis' },
+    hijau: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>', label: 'Anarkis Hijau' },
+    marxis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5l6.5 6.5-2.8 2.8L11.2 6.3z"/><path d="M11.5 7.5L3.5 15.5"/></svg>', label: 'Marxis' },
+    zine: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>', label: 'Zine' },
+    feminis: { icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M12 15v6"/><path d="M9 18h6"/></svg>', label: 'Feminis' }
   };
   var CAT_ORDER = ['anarkis', 'hijau', 'marxis', 'zine', 'feminis'];
   var catCounts = {};
   CAT_ORDER.forEach(function(k){ catCounts[k] = 0; });
   DATA.forEach(function(it){ if (it.k && catCounts[it.k] !== undefined) catCounts[it.k]++; });
-  var catChipsEl = document.getElementById('catChips');
-  function buildCatChips(){
-    var html = '<button type="button" class="chip' + (state.cat === '' ? ' active' : '') + '" data-v="">Semua</button>';
+
+  /* ---- rak per kategori (view Cari) ---- */
+  var rakWrap = document.getElementById('rakWrap');
+  var rakExpanded = {};
+  function rakItems(k){ return DATA.filter(function(it){ return it.k === k; }).sort(byTitle); }
+  function renderRaks(){
+    var html = '';
     CAT_ORDER.forEach(function(k){
       var d = CAT_DEFS[k];
-      html += '<button type="button" class="chip' + (state.cat === k ? ' active' : '') + '" data-v="' + k + '">' +
-        d.icon + ' ' + d.label + ' <span class="cnt">' + catCounts[k].toLocaleString('id-ID') + '</span></button>';
+      var items = rakItems(k);
+      var open = !!rakExpanded[k];
+      var show = open ? items : items.slice(0, 8);
+      html += '<section class="rak" data-rak="' + k + '">' +
+        '<h2 class="rak-head"><span class="ric">' + d.icon + '</span>' + esc(d.label) +
+        ' <span class="cnt">' + items.length.toLocaleString('id-ID') + ' judul</span></h2>' +
+        '<div class="grid">' + show.map(cardHtml).join('') + '</div>';
+      if (items.length > 8){
+        html += '<div class="more-row"><button class="more-btn" data-rakmore="' + k + '" type="button">' +
+          (open ? 'Tutup' : 'Lihat semua') + '</button></div>';
+      }
+      html += '</section>';
     });
-    catChipsEl.innerHTML = html;
-    var btns = catChipsEl.querySelectorAll('.chip');
-    for (var i=0;i<btns.length;i++){
-      btns[i].addEventListener('click', function(){
-        var v = this.getAttribute('data-v');
-        state.cat = (state.cat === v) ? '' : v;
-        state.shown = PAGE;
-        refreshChips();
-        render();
-      });
-    }
+    rakWrap.innerHTML = html;
   }
-  function refreshChips(){
-    buildChips(sourceChipsEl, SOURCES, srcCounts, 'source');
-    buildChips(typeChipsEl, types, typeCounts, 'type');
-    buildCatChips();
+
+  /* ---- katalog pure sumber ---- */
+  var sourceSections = document.getElementById('sourceSections');
+  var srcShown = {};
+  function renderSourceSections(){
+    var html = '';
+    SOURCES.forEach(function(s){
+      var items = DATA.filter(function(it){ return it.s.indexOf(s) !== -1; }).sort(byTitle);
+      if (!srcShown[s]) srcShown[s] = 24;
+      var show = items.slice(0, srcShown[s]);
+      html += '<section class="src-section" data-src="' + esc(s) + '">' +
+        '<h2 class="src-sec-head">' + esc(s) + ' <span class="cnt">' +
+        items.length.toLocaleString('id-ID') + ' judul</span></h2>' +
+        '<div class="grid">' + show.map(cardHtml).join('') + '</div>';
+      if (items.length > srcShown[s]){
+        html += '<div class="more-row"><button class="more-btn" data-srcmore="' + esc(s) + '" type="button">Muat lebih banyak</button>' +
+          '<p class="more-note">Masih ada ' + (items.length - srcShown[s]).toLocaleString('id-ID') + ' judul lagi.</p></div>';
+      }
+      html += '</section>';
+    });
+    sourceSections.innerHTML = html;
   }
 
   /* ---- filtering ---- */
   function filtered(){
     var q = state.q.trim().toLowerCase();
     var list = DATA.filter(function(it){
-      if (state.source && it.s.indexOf(state.source) === -1) return false;
-      if (state.cat && it.k !== state.cat) return false;
-      if (state.type){
-        var ok = false;
-        for (var i=0;i<it.y.length;i++) if (normType(it.y[i]) === state.type) { ok = true; break; }
-        if (!ok) return false;
-      }
-      if (state.collection === 'fav' && !favs[it.i]) return false;
-      if (state.collection === 'recent' && !progress[it.i]) return false;
       if (q){
         if (it.t.toLowerCase().indexOf(q) === -1 && it.a.toLowerCase().indexOf(q) === -1) return false;
       }
       return true;
     });
-    if (state.collection === 'recent'){
-      list.sort(function(a,b){ return (progress[b.i].t||0) - (progress[a.i].t||0); });
-      return list;
-    }
-    function skey(s){ return (s||'').toLowerCase().replace(/^[^a-z0-9\u00c0-\u024f]+/, ''); }
-    list.sort(function(a,b){
-      var x = skey(a.t), y = skey(b.t);
-      return x < y ? -1 : x > y ? 1 : 0;
-    });
-    if (state.sort === 'za') list.reverse();
-    else if (state.sort === 'author'){
-      list.sort(function(a,b){
-        var x = (a.a || '\uffff').toLowerCase(), y = (b.a || '\uffff').toLowerCase();
-        return x < y ? -1 : x > y ? 1 : (a.t.toLowerCase() < b.t.toLowerCase() ? -1 : 1);
-      });
-    }
+    list.sort(byTitle);
     return list;
   }
 
@@ -1182,31 +1165,28 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     return d.innerHTML;
   };
 
-  function render(){
+  function renderSearch(){
+    if (!state.q.trim()){
+      searchGrid.innerHTML = '';
+      syncHomeSections();
+      return;
+    }
     var list = filtered();
     var total = list.length;
     var show = list.slice(0, state.shown);
-    grid.innerHTML = show.map(cardHtml).join('');
-    emptyState.hidden = total !== 0;
-    grid.style.display = total === 0 ? 'none' : '';
+    searchGrid.innerHTML = show.map(cardHtml).join('');
+    searchEmpty.hidden = total !== 0;
+    searchGrid.style.display = total === 0 ? 'none' : '';
     if (total === 0){
-      emptyText.textContent = state.collection === 'fav'
-        ? 'Belum ada judul favorit. Ketuk ikon penanda di sampul judul mana pun untuk menyimpannya di sini.'
-        : state.collection === 'recent'
-        ? 'Belum ada judul yang dibaca. Buka satu judul, dan ia akan muncul lagi di sini untuk dilanjutkan.'
-        : 'Tidak ada judul yang cocok dengan pencarian dan filter ini. Coba kata kunci lain atau atur ulang filter.';
+      searchEmptyText.textContent = 'Tidak ada judul yang cocok dengan \u201c' + state.q.trim() + '\u201d. Coba kata kunci lain.';
     }
-    var txt = 'Menampilkan <b>' + show.length.toLocaleString('id-ID') + '</b> dari <b>' + total.toLocaleString('id-ID') + '</b> judul';
-    if (state.q.trim()) txt += ' untuk <span class="q">&ldquo;' + esc(state.q.trim()) + '&rdquo;</span>';
-    resultCount.innerHTML = txt;
-    resetBtn.hidden = !(state.q || state.source || state.type || state.cat || state.collection);
-    syncTrending();
     if (total > state.shown){
-      moreRow.hidden = false;
-      moreNote.textContent = 'Masih ada ' + (total - state.shown).toLocaleString('id-ID') + ' judul lagi.';
+      searchMoreRow.hidden = false;
+      searchMoreNote.textContent = 'Masih ada ' + (total - state.shown).toLocaleString('id-ID') + ' judul lagi.';
     } else {
-      moreRow.hidden = true;
+      searchMoreRow.hidden = true;
     }
+    syncHomeSections();
   }
 
   /* ---- terakhir dibaca (strip lanjutkan) ---- */
@@ -1218,8 +1198,8 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     }).filter(function(e){ return e.it; });
     entries.sort(function(a,b){ return (b.pr.t||0) - (a.pr.t||0); });
     entries = entries.slice(0, 6);
-    if (!entries.length){ continueSection.hidden = true; return; }
-    continueSection.hidden = false;
+    hasContinue = entries.length > 0;
+    if (!entries.length){ syncHomeSections(); return; }
     continueGrid.innerHTML = entries.map(function(e){
       var pct = Math.round((e.pr.p || 0) * 100);
       var label = (e.pr.p || 0) >= 0.99 ? 'Selesai dibaca' : 'Sudah dibaca ' + pct + '%';
@@ -1231,6 +1211,7 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
         '<button type="button" class="cont-btn" data-read="' + e.it.i + '">Lanjutkan</button></div>' +
       '</div>';
     }).join('');
+    syncHomeSections();
   }
 
   function syncFavUI(i){
@@ -1243,46 +1224,47 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     if (rState.item && rState.item.i === i) syncReaderFav();
   }
 
-  /* ---- events katalog ---- */
+  /* ---- events cari ---- */
   var debounce;
   searchInput.addEventListener('input', function(){
     clearTimeout(debounce);
     debounce = setTimeout(function(){
       state.q = searchInput.value;
       state.shown = PAGE;
-      render();
-      if (searchInput.value.trim()) showCatalog();
+      renderSearch();
     }, 160);
   });
   document.getElementById('searchForm').addEventListener('submit', function(e){
     e.preventDefault();
     state.q = searchInput.value;
     state.shown = PAGE;
-    render();
-    showCatalog();
+    renderSearch();
   });
-  document.getElementById('sortSel').addEventListener('change', function(){
-    state.sort = this.value;
-    state.shown = PAGE;
-    render();
-  });
-  moreBtn.addEventListener('click', function(){
+  searchMoreBtn.addEventListener('click', function(){
     state.shown += PAGE;
-    render();
+    renderSearch();
   });
-  resetBtn.addEventListener('click', function(){
-    state.q = ''; state.source = ''; state.type = ''; state.cat = ''; state.collection = ''; state.shown = PAGE;
-    searchInput.value = '';
-    refreshChips();
-    buildCollectionChips();
-    render();
-    setNavActive('browse');
-    searchInput.focus();
+  searchGrid.addEventListener('click', handleCardButtons);
+  rakWrap.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-rakmore]') : null;
+    if (b){
+      var k = b.getAttribute('data-rakmore');
+      rakExpanded[k] = !rakExpanded[k];
+      renderRaks();
+      return;
+    }
+    handleCardButtons(e);
   });
-
-  /* ---- tombol Bookmark di toolbar katalog ---- */
-  var bmBtn = document.getElementById('bmBtn');
-  if (bmBtn) bmBtn.addEventListener('click', function(){ openLibrary('fav'); });
+  sourceSections.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-srcmore]') : null;
+    if (b){
+      var sv = b.getAttribute('data-srcmore');
+      srcShown[sv] = (srcShown[sv] || 24) + 24;
+      renderSourceSections();
+      return;
+    }
+    handleCardButtons(e);
+  });
 
   /* ---- navigasi bawah ---- */
   var bnBtns = {
@@ -1295,21 +1277,19 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
       if (bnBtns[k]) bnBtns[k].classList.toggle('active', k === key);
     });
   }
-  function syncNavFromCollection(){
-    if (state.collection) setNavActive('browse');
-    else setNavActive(catalogView.hidden ? 'search' : 'browse');
-  }
   /* ---- tampilan home vs katalog ---- */
   var homeView = document.getElementById('homeView');
   var catalogView = document.getElementById('catalogView');
+  var aboutView = document.getElementById('aboutView');
   function syncLock(){
-    var lock = !reader.hidden || !hlLibrary.hidden || catalogView.hidden;
+    var lock = !reader.hidden || !hlLibrary.hidden;
     document.body.classList.toggle('locked', lock);
   }
   function showHome(){
-    if (!homeView.hidden && catalogView.hidden){ setNavActive('search'); return; }
+    if (!homeView.hidden && catalogView.hidden && aboutView.hidden){ setNavActive('search'); return; }
     homeView.hidden = false;
     catalogView.hidden = true;
+    aboutView.hidden = true;
     syncLock();
     window.scrollTo(0, 0);
     setNavActive('search');
@@ -1318,9 +1298,19 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     if (!catalogView.hidden){ setNavActive('browse'); return; }
     homeView.hidden = true;
     catalogView.hidden = false;
+    aboutView.hidden = true;
     syncLock();
     window.scrollTo(0, 0);
     setNavActive('browse');
+  }
+  function showAbout(){
+    if (!aboutView.hidden){ setNavActive('about'); return; }
+    homeView.hidden = true;
+    catalogView.hidden = true;
+    aboutView.hidden = false;
+    syncLock();
+    window.scrollTo(0, 0);
+    setNavActive('about');
   }
   if (bnBtns.browse) bnBtns.browse.addEventListener('click', function(){
     showCatalog();
@@ -1330,14 +1320,15 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     setTimeout(function(){ searchInput.focus({ preventScroll: true }); }, 350);
   });
   if (bnBtns.about) bnBtns.about.addEventListener('click', function(){
-    showCatalog();
-    setNavActive('about');
-    setTimeout(function(){ document.getElementById('about').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+    showAbout();
   });
   document.addEventListener('keydown', function(e){
     if (e.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
       e.preventDefault();
-      searchInput.focus();
+      if (reader.hidden){
+        if (homeView.hidden) showHome();
+        searchInput.focus();
+      }
     }
   });
   function handleCardButtons(e){
@@ -1350,7 +1341,6 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     var it = DATA[parseInt(b.getAttribute('data-read'), 10)];
     if (it) openReader(it, b);
   }
-  grid.addEventListener('click', handleCardButtons);
   continueGrid.addEventListener('click', handleCardButtons);
 
   /* ---- trending: rotasi harian dari judul-judul kanonik ---- */
@@ -1378,16 +1368,22 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
   }
   function renderTrending(){
     var pool = trendPool();
-    if (!pool.length){ trendSection.hidden = true; return; }
+    if (!pool.length){ syncHomeSections(); return; }
     var day = Math.floor(Date.now() / 86400000);
     var start = day % pool.length;
     var pick = [];
     for (var k = 0; k < Math.min(6, pool.length); k++) pick.push(pool[(start + k) % pool.length]);
     trendRow.innerHTML = pick.map(cardHtml).join('');
-    syncTrending();
+    syncHomeSections();
   }
-  function syncTrending(){
-    trendSection.hidden = !!(state.q || state.source || state.type || state.cat || state.collection);
+  var hasContinue = false;
+  var rakBlock = document.getElementById('rakBlock');
+  function syncHomeSections(){
+    var hasQ = !!state.q.trim();
+    searchResults.hidden = !hasQ;
+    trendSection.hidden = hasQ || !trendPool().length;
+    continueSection.hidden = hasQ || !hasContinue;
+    rakBlock.hidden = hasQ;
   }
   if (trendRow) trendRow.addEventListener('click', handleCardButtons);
 
@@ -1801,9 +1797,8 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     rState.item = null;
     rState.jumpPara = null;
     hideHlFloat();
-    buildCollectionChips();
     renderContinue();
-    render();
+    renderSearch();
     if (lastOpener && lastOpener.focus) lastOpener.focus();
   }
   readerCloseBtn.addEventListener('click', closeReader);
@@ -1844,6 +1839,17 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     cleanBtn.classList.toggle('active', on);
     cleanBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+
+  /* ---- minimize panel kontrol reader ---- */
+  var readerMinBtn = document.getElementById('readerMinBtn');
+  var readerExpandBtn = document.getElementById('readerExpandBtn');
+  function setToolsMin(min){
+    reader.classList.toggle('tools-min', min);
+    try { window.localStorage.setItem('rubik.readerToolsMin.v1', min ? '1' : '0'); } catch(e){}
+  }
+  if (readerMinBtn) readerMinBtn.addEventListener('click', function(){ setToolsMin(true); });
+  if (readerExpandBtn) readerExpandBtn.addEventListener('click', function(){ setToolsMin(false); });
+  try { if (window.localStorage.getItem('rubik.readerToolsMin.v1') === '1') reader.classList.add('tools-min'); } catch(e){}
 
   /* ---- stabilo: seleksi teks -> tandai ---- */
   var hlFloatBtn = document.getElementById('hlFloatBtn');
@@ -1994,6 +2000,7 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
   }
   document.getElementById('hlLibClose').addEventListener('click', closeLibrary);
   document.getElementById('readerHlLib').addEventListener('click', function(){ openLibrary('hl'); });
+  document.getElementById('bmBtn').addEventListener('click', function(){ openLibrary('fav'); });
   hlLibBody.addEventListener('click', function(e){
     var bm = e.target.closest ? e.target.closest('[data-bmopen]') : null;
     if (bm){
@@ -2024,11 +2031,12 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     openReader(it, null);
   });
 
-  refreshChips();
-  buildCollectionChips();
   renderTrending();
-  render();
+  renderSearch();
   renderContinue();
+  renderRaks();
+  renderSourceSections();
+  syncHomeSections();
   syncLock();
 })();
 
