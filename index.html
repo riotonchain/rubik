@@ -10,42 +10,47 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    color-scheme: dark;
-    --bg:#1C120A;
-    --surface:#2A1D12;
-    --surface2:#332417;
-    --ink:#FFFFFF;
-    --ink-soft:#D8C3A8;
-    --line:#F5EDE0;
-    --line-soft:#4A3A28;
-    --green:#7A4E2B;
-    --green2:#C87C4B;
-    --green-bright:#FDF204;
+    color-scheme: light;
+    --bg:#FDF204;
+    --surface:#FFFFFF;
+    --surface2:#FFF9C4;
+    --ink:#000000;
+    --ink-soft:#333333;
+    --line:#000000;
+    --line-soft:#C8B800;
+    --green:#000000;
+    --green2:#000000;
+    --green-bright:#000000;
     --yellow:#FDF204;
-    --green-dark:#5C3A1E;
-    --green-soft:#3A2A18;
-    --accent:#FDF204;
-    --active:#FDF204;
+    --green-dark:#222222;
+    --green-soft:#FFFFFF;
+    --accent:#000000;
+    --active:#000000;
     --radius:14px;
   }
   html[data-theme="light"]{
     color-scheme: light;
     --bg:#FFFFFF;
     --surface:#FFFFFF;
-    --surface2:#F7F0E4;
-    --ink:#4A2E1A;
-    --ink-soft:#8A6A4F;
-    --line:#4A2E1A;
-    --line-soft:#E8DCC8;
-    --green:#7A4E2B;
-    --green2:#C87C4B;
-    --green-bright:#8A5A33;
+    --surface2:#FFFDE6;
+    --ink:#000000;
+    --ink-soft:#555555;
+    --line:#000000;
+    --line-soft:#E0E0E0;
+    --green:#000000;
+    --green2:#000000;
+    --green-bright:#000000;
     --yellow:#A68A00;
-    --green-dark:#5C3A1E;
-    --green-soft:#F3EAD9;
-    --accent:#8A5A33;
-    --active:#7A4E2B;
+    --green-dark:#222222;
+    --green-soft:#FFF9C4;
+    --accent:#000000;
+    --active:#000000;
   }
+  /* latar kuning: elemen aksen kuning jadi hitam/putih supaya kebaca */
+  html:not([data-theme="light"]) .beta-tag{color:#000;border-color:#000}
+  html:not([data-theme="light"]) .bn-btn.active, html:not([data-theme="light"]) .bn-btn.active svg{color:#000}
+  html:not([data-theme="light"]) .dm-type.kritik{background:#fff;color:#000}
+  html:not([data-theme="light"]) .discuss-submit{background:#000;color:#FDF204}
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
@@ -368,12 +373,12 @@
   /* ---------- READER ---------- */
   .reader{
     position:fixed;inset:0;height:100vh;height:100dvh;z-index:60;display:flex;flex-direction:column;
-    --rbg:#fdfcf8;--rink:#1d1b16;--rsoft:#6b675c;--rline:#ddd8cb;--rfs:19px;--raccent:#7A4E2B;
+    --rbg:#fdfcf8;--rink:#1d1b16;--rsoft:#6b675c;--rline:#ddd8cb;--rfs:19px;--raccent:#000000;
     background:var(--rbg);color:var(--rink);
   }
   .reader[hidden]{display:none}
-  .reader[data-theme="sepia"]{--rbg:#f3ead6;--rink:#2b2118;--rsoft:#7d6c52;--rline:#d9c9a8}
-  .reader[data-theme="dark"]{--rbg:#131511;--rink:#e8e6da;--rsoft:#a3a697;--rline:#333829}
+  .reader[data-theme="sepia"]{--rbg:#FFF9C4;--rink:#1a1a00;--rsoft:#6b6b00;--rline:#E8DCC8}
+  .reader[data-theme="dark"]{--rbg:#000000;--rink:#FFFFFF;--rsoft:#BBBBBB;--rline:#333333}
   .reader-progress{height:4px;background:var(--rline);flex:none}
   .reader-progress i{display:block;height:100%;width:0;background:var(--raccent);transition:width .1s linear}
   .reader-head{
@@ -781,12 +786,12 @@
   <div class="wrap">
     <div class="discuss-art" role="img" aria-label="Board.">
       <svg viewBox="0 0 640 110" aria-hidden="true">
-        <rect x="8" y="8" width="624" height="94" rx="18" fill="#FDF204" stroke="#17190f" stroke-width="5"/>
+        <rect x="8" y="8" width="624" height="94" rx="18" fill="#000000" stroke="#17190f" stroke-width="5"/>
         <path d="M538 70 L564 70 L551 90 Z" fill="#ffffff" stroke="#17190f" stroke-width="4" stroke-linejoin="round"/>
         <rect x="516" y="22" width="96" height="52" rx="16" fill="#ffffff" stroke="#17190f" stroke-width="4"/>
         <circle cx="564" cy="48" r="16" fill="none" stroke="#17190f" stroke-width="3"/>
         <text x="564" y="57" text-anchor="middle" font-family="Archivo, sans-serif" font-size="24" font-weight="900" fill="#17190f">A</text>
-        <text x="32" y="70" font-family="Archivo, sans-serif" font-size="46" font-weight="900" fill="#4A2E1A">Board.</text>
+        <text x="32" y="70" font-family="Archivo, sans-serif" font-size="46" font-weight="900" fill="#FDF204">Board.</text>
       </svg>
     </div>
     <p class="discuss-desc">Posting pesan atau tulisan anonim di sini. Pilih 'Unggah koleksi' untuk berbagi koleksi bacaanmu, bakal direview dulu sebelum naik di Rubik.</p>
