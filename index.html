@@ -376,6 +376,7 @@
     --rbg:#fdfcf8;--rink:#1d1b16;--rsoft:#6b675c;--rline:#ddd8cb;--rfs:19px;--raccent:#000000;
     background:var(--rbg);color:var(--rink);
   }
+  .reader::after{content:"";position:absolute;left:0;right:0;top:100%;height:200px;background:var(--rbg);pointer-events:none}
   .reader[hidden]{display:none}
   .reader[data-theme="sepia"]{--rbg:#FFF9C4;--rink:#1a1a00;--rsoft:#6b6b00;--rline:#E8DCC8}
   .reader[data-theme="dark"]{--rbg:#000000;--rink:#FFFFFF;--rsoft:#BBBBBB;--rline:#333333}
