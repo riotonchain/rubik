@@ -74,9 +74,9 @@
   }
   .brand .green{color:var(--accent)}
   .theme-toggle{
-    flex:none;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:42px;
+    flex:none;font:inherit;cursor:pointer;min-height:42px;
     border:2px solid var(--line-soft);border-radius:999px;background:var(--surface);color:var(--ink);
-    padding:8px 16px;display:inline-flex;align-items:center;gap:8px;
+    padding:8px;display:inline-flex;align-items:center;justify-content:center;
   }
   .theme-toggle:hover{border-color:var(--accent)}
   .hero-title{
@@ -90,10 +90,7 @@
   .tagline{
     margin:14px 0 0;text-align:left;font-size:clamp(16px,2vw,19px);max-width:640px;color:var(--ink);
   }
-  .tagline-type{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(20px,6vw,56px);line-height:1.18;text-align:left;color:var(--ink);margin:26px 0 0}
-  .tagline-type .t-green{color:var(--green-bright)}
-  .tagline-type .t-kiri{background:#D32F2F;color:#17190f;padding:0 .1em;border-radius:.08em}
-  .tagline-type .t-star{color:#D32F2F;font-size:.6em;vertical-align:.2em;margin-left:.12em}
+  .tagline-type{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(20px,6vw,56px);line-height:1.18;text-align:left;color:var(--green-bright);margin:26px 0 0}
   .brand-wrap{display:flex;align-items:center;gap:8px}
   .beta-tag{color:var(--yellow);border:2px solid var(--yellow);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;letter-spacing:.06em}
   .discuss-art{max-width:640px;margin:18px auto 0}
@@ -503,7 +500,7 @@
     header.hero{padding-top:44px}
   }
   @media (max-width:520px){
-    .wrap{padding:0 16px}
+    .wrap{padding-left:16px;padding-right:16px}
     .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
     .continue-grid{grid-template-columns:1fr}
     .card h3{font-size:16px}
@@ -656,14 +653,14 @@
   <div class="wrap">
     <div class="topbar">
       <div class="brand-wrap"><a class="brand" href="#">Rubik<span class="green">.</span></a><span class="beta-tag">beta</span></div>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema">☀️ Terang</button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg></button>
     </div>
   </div>
 </header>
 
 <div id="homeView">
   <div class="wrap">
-    <div class="tagline-type"><span class="t-green">AKSES LITERATUR</span> <span class="t-kiri">KIRI</span><br><span class="t-green">UNTUK SEMUA ORANG</span>.<span class="t-star">★</span></div>
+    <div class="tagline-type">AKSES LITERATUR KIRI<br>UNTUK SEMUA ORANG.</div>
     <p class="tagline"><b>Buku</b>. <b>Zine</b>. <b>Artikel</b>. <b>Pindaian lama</b> yang diperbarui agar lebih mudah dibaca. Semua tersedia dalam satu tempat. Cari, baca, dan unduh langsung dari browser — <b>tanpa login</b>, <b>tanpa pindah halaman</b>.</p>
   </div>
 
@@ -981,9 +978,11 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
 
   /* ---------- tema situs Terang/Gelap ---------- */
   var themeToggle = document.getElementById('themeToggle');
+  var SUN_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>';
   function applyTheme(t){
     document.documentElement.setAttribute('data-theme', t);
-    if (themeToggle) themeToggle.textContent = t === 'light' ? '🌙 Gelap' : '☀️ Terang';
+    if (themeToggle) themeToggle.innerHTML = t === 'light' ? MOON_ICON : SUN_ICON;
   }
   var savedTheme = 'dark';
   try { savedTheme = window.localStorage.getItem('rubik.theme.v1') || 'dark'; } catch(e){}
