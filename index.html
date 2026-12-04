@@ -87,7 +87,10 @@
   .hero-title .green{color:var(--accent)}
   #homeView{padding-top:5vh}
   #homeView[hidden],#catalogView[hidden],#aboutView[hidden]{display:none}
-  .tagline-type{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(20px,6vw,56px);line-height:1.18;text-align:center;color:var(--ink);margin:26px auto 0;max-width:900px}
+  .tagline{
+    margin:14px 0 0;text-align:left;font-size:clamp(16px,2vw,19px);max-width:640px;color:var(--ink);
+  }
+  .tagline-type{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(20px,6vw,56px);line-height:1.18;text-align:left;color:var(--ink);margin:26px 0 0}
   .tagline-type .t-green{color:var(--green-bright)}
   .tagline-type .t-kiri{background:#D32F2F;color:#17190f;padding:0 .1em;border-radius:.08em}
   .tagline-type .t-star{color:#D32F2F;font-size:.6em;vertical-align:.2em;margin-left:.12em}
@@ -167,7 +170,7 @@
   }
 
   /* ---------- TRENDING ---------- */
-  .trending{padding:72px 0 4px}
+  .trending{padding:120px 0 4px}
   .trending[hidden]{display:none}
   .trending h2{
     font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;
@@ -660,7 +663,8 @@
 
 <div id="homeView">
   <div class="wrap">
-    <div class="tagline-type">AKSES LITERATUR <span class="t-kiri">KIRI</span><br>UNTUK <span class="t-green">SEMUA ORANG</span>.<span class="t-star">★</span></div>
+    <div class="tagline-type"><span class="t-green">AKSES LITERATUR</span> <span class="t-kiri">KIRI</span><br><span class="t-green">UNTUK SEMUA ORANG</span>.<span class="t-star">★</span></div>
+    <p class="tagline"><b>Buku</b>. <b>Zine</b>. <b>Artikel</b>. <b>Pindaian lama</b> yang diperbarui agar lebih mudah dibaca. Semua tersedia dalam satu tempat. Cari, baca, dan unduh langsung dari browser — <b>tanpa login</b>, <b>tanpa pindah halaman</b>.</p>
   </div>
 
   <div class="searchwrap wrap">
