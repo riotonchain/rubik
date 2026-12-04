@@ -90,6 +90,15 @@
   .tagline{
     margin:14px auto 0;text-align:center;font-size:clamp(16px,2vw,19px);max-width:640px;color:var(--ink);
   }
+  .tagline-art{max-width:640px;margin:18px auto 0}
+  .tagline-art svg{display:block;width:100%;height:auto}
+  .contrib-strip{margin-top:30px;text-align:center}
+  .contrib-strip .unduh-art{max-width:640px;margin:0 auto}
+  .contrib-strip .unduh-art svg{display:block;width:100%;height:auto}
+  .contrib-line{margin-top:14px;font-size:15px;color:var(--ink)}
+  .contrib-line a{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+  .contrib-line a:hover{color:var(--green-bright)}
+  .contrib-line a svg{width:22px;height:22px;flex:none}
 
   .searchbox{
     margin:34px auto 0;display:flex;align-items:stretch;gap:0;
@@ -687,7 +696,21 @@
 <div id="homeView">
   <div class="wrap">
     <h1 class="hero-title">Rubik<span class="green">.</span></h1>
-    <p class="tagline">Buku, zine, dan tulisan kiri lainnya dalam satu mesin pencarian. Unduh atau baca langsung di sini — tanpa pindah halaman, tanpa login. Pindaian lawas diproses ulang biar lebih readable.</p>
+    <div class="tagline-art" role="img" aria-label="Akses literatur kiri untuk semua orang.">
+      <svg viewBox="0 0 640 170" aria-hidden="true">
+        <rect x="8" y="8" width="624" height="154" rx="20" fill="#529A3D" stroke="#17190f" stroke-width="5"/>
+        <circle cx="585" cy="42" r="22" fill="#F3C300" stroke="#17190f" stroke-width="4"/>
+        <path d="M520 132l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F3C300" stroke="#17190f" stroke-width="2" stroke-linejoin="round"/>
+        <g transform="translate(556,104) scale(2.1)">
+          <path d="M19 3 C 10 3, 3 9, 5 19 C 10 19, 17 12, 19 3 Z" fill="#5CB733" stroke="#17190f" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M5 19 L3.5 21.5" stroke="#17190f" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M6 18.5 L18.5 3.5" fill="none" stroke="#3a6b38" stroke-width="1" stroke-linecap="round"/>
+        </g>
+        <text x="36" y="70" font-family="Archivo, sans-serif" font-size="36" font-weight="900" fill="#ffffff">Akses literatur kiri</text>
+        <text x="36" y="120" font-family="Archivo, sans-serif" font-size="36" font-weight="900" fill="#ffffff">untuk semua orang.</text>
+      </svg>
+    </div>
+    <p class="tagline">Buku. Zine. Artikel. Pindaian lama yang diperbarui agar lebih mudah dibaca. Semua tersedia dalam satu tempat. Cari, baca, dan unduh langsung dari browser — tanpa login, tanpa pindah halaman.</p>
   </div>
 
   <div class="searchwrap wrap">
@@ -700,6 +723,20 @@
   </form>
   <p class="search-hint">Coba: <kbd>Kropotkin</kbd> <kbd>Manifesto</kbd> <kbd>sindikalisme</kbd> <kbd>zine</kbd> — atau tekan <kbd>/</kbd> buat mengetik.</p>
   <p><button class="reset" id="bmBtn" type="button">Bookmark</button></p>
+  </div>
+
+  <div class="contrib-strip wrap">
+    <div class="unduh-art" role="img" aria-label="Unduh, Sebarkan!">
+      <svg viewBox="0 0 640 110" aria-hidden="true">
+        <rect x="6" y="6" width="628" height="98" rx="18" fill="#F3C300" stroke="#17190f" stroke-width="5"/>
+        <path d="M520 22l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#5CB733" stroke="#17190f" stroke-width="2" stroke-linejoin="round"/>
+        <g stroke="#17190f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M572 26v34"/><path d="M558 48l14 14 14-14"/><path d="M550 76h44"/>
+        </g>
+        <text x="32" y="70" font-family="Archivo, sans-serif" font-size="46" font-weight="900" fill="#17190f">Unduh, Sebarkan!</text>
+      </svg>
+    </div>
+    <p class="contrib-line">Kirim koleksi bacaan dan tulisanmu untuk dimuat disini <a href="https://t.me/dekatdere" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#229ED9" stroke="#17190f" stroke-width="1.5"/><g transform="translate(5,5) scale(0.58)"><path d="M22 2 L15 22 L11 13 L2 9 Z" fill="#ffffff"/><path d="M22 2 L11 13" stroke="#229ED9" stroke-width="1.6" stroke-linecap="round" fill="none"/></g></svg> @dekatdere</a></p>
   </div>
 
   <section class="search-results wrap" id="searchResults" hidden aria-label="Hasil pencarian">
