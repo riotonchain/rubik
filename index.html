@@ -629,8 +629,7 @@
   .about-desc{margin-top:28px;max-width:680px}
   .about-desc p{margin-top:16px;font-size:17px;line-height:1.7;color:var(--ink)}
   .about-desc p:first-child{margin-top:0}
-  .about-cta-art{margin-top:28px}
-  .about-cta-art svg{display:block;width:100%;height:auto}
+  .about-desc a{color:var(--green-bright);text-decoration:underline;text-underline-offset:3px}
 
   /* ---------- MINIMIZE PANEL READER ---------- */
   .reader-tools-min{
@@ -726,28 +725,8 @@
     <div class="about-desc">
       <p><b>RUBIK.</b> Arsip bacaan kiri berbahasa Indonesia, terbuka untuk semua orang. Ringan, mudah digunakan, dengan pindaian buku-buku lawas yang diperbarui agar lebih nyaman dibaca. Menghimpun literatur dari berbagai sumber dalam satu tempat.</p>
       <p>Baca langsung tanpa reader terpisah, tandai bacaanmu, atau unduh semuanya dari tempat yang sama — tanpa perlu berpindah halaman.</p>
+      <p>Kamu juga bisa berkontribusi — bagikan koleksi bacaanmu lewat <a href="#" id="aboutBoardLink">Board</a>, bakal direview dulu sebelum naik di Rubik.</p>
       <p>Karena pengetahuan adalah hak semua orang, dan tidak seorang pun seharusnya membayar untuk mendapatkannya.</p>
-    </div>
-    <div class="about-cta-art" role="img" aria-label="Unduh. Unggah. Sebarluaskan!">
-      <svg viewBox="0 0 640 170" aria-hidden="true">
-        <title>Unduh. Unggah. Sebarluaskan!</title>
-        <rect x="14" y="14" width="624" height="154" rx="18" fill="#17190f"/>
-        <rect x="8" y="8" width="624" height="154" rx="18" fill="#529A3D" stroke="#17190f" stroke-width="5"/>
-        <g transform="translate(38,66) scale(1.4)" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </g>
-        <g transform="translate(568,66) scale(1.4)" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="18" cy="5" r="3"/>
-          <circle cx="6" cy="12" r="3"/>
-          <circle cx="18" cy="19" r="3"/>
-          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-        </g>
-        <text x="320" y="74" text-anchor="middle" font-family="Archivo, sans-serif" font-size="40" font-weight="900" fill="#ffffff">Unduh. Unggah.</text>
-        <text x="320" y="126" text-anchor="middle" font-family="Archivo, sans-serif" font-size="40" font-weight="900" fill="#F3C300">Sebarluaskan!</text>
-      </svg>
     </div>
     <div class="stats" id="statsRow" role="list" aria-label="Statistik katalog"></div>
 
@@ -1398,6 +1377,11 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     openLibrary('fav');
   });
   if (bnBtns.discuss) bnBtns.discuss.addEventListener('click', function(){
+    showDiscuss();
+  });
+  var aboutBoardLink = document.getElementById('aboutBoardLink');
+  if (aboutBoardLink) aboutBoardLink.addEventListener('click', function(e){
+    e.preventDefault();
     showDiscuss();
   });
   /* ---- discuss anonim ---- */
