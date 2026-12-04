@@ -87,9 +87,9 @@
   .hero-title .green{color:var(--accent)}
   #homeView{padding-top:5vh}
   #homeView[hidden],#catalogView[hidden],#aboutView[hidden]{display:none}
-  .tagline-type{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(24px,6.8vw,56px);line-height:1.18;text-align:center;color:var(--ink);margin:26px auto 0;max-width:900px}
-  .tagline-type .t-red{color:#D32F2F}
-  .tagline-type mark{background:var(--yellow);color:#17190f;padding:0 .06em;border-radius:.1em}
+  .tagline-type{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(20px,6vw,56px);line-height:1.18;text-align:center;color:var(--ink);margin:26px auto 0;max-width:900px}
+  .tagline-type .t-green{color:var(--green-bright)}
+  .tagline-type .t-kiri{background:#D32F2F;color:#17190f;padding:0 .1em;border-radius:.08em}
   .tagline-type .t-star{color:#D32F2F;font-size:.6em;vertical-align:.2em;margin-left:.12em}
   .brand-wrap{display:flex;align-items:center;gap:8px}
   .beta-tag{color:var(--yellow);border:2px solid var(--yellow);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;letter-spacing:.06em}
@@ -167,7 +167,7 @@
   }
 
   /* ---------- TRENDING ---------- */
-  .trending{padding:38px 0 4px}
+  .trending{padding:72px 0 4px}
   .trending[hidden]{display:none}
   .trending h2{
     font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;
@@ -526,18 +526,9 @@
   .bn-btn svg{flex:none}
   .bn-btn span{font-size:11.5px;font-weight:700;letter-spacing:.02em}
   .bn-btn:hover{color:var(--ink)}
-  .bn-btn.active{color:var(--active)}
-  .bn-btn.active svg{color:var(--active)}
+  .bn-btn.active{color:var(--yellow)}
+  .bn-btn.active svg{color:var(--yellow)}
   .bn-btn:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-  .bn-search{
-    flex:none;width:62px;height:62px;margin-top:-26px;border-radius:50%;
-    background:var(--yellow);color:#17190f;border:2.5px solid var(--line);
-    box-shadow:0 6px 18px rgba(0,0,0,.45);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  }
-  .bn-search span{font-size:10.5px;font-weight:800}
-  .bn-search:hover{filter:brightness(1.06)}
-  .bn-search.active{color:#17190f;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 3px var(--active)}
 
   /* ---------- READER FLOW MODE (layar sempit: gulir satu kolom) ---------- */
   .reader.flow .reader-body{padding:0;background:var(--rbg);display:block;overflow-y:auto}
@@ -669,7 +660,7 @@
 
 <div id="homeView">
   <div class="wrap">
-    <div class="tagline-type">Akses literatur <span class="t-red">kiri</span><br>untuk <mark>semua orang</mark>.<span class="t-star">★</span></div>
+    <div class="tagline-type">AKSES LITERATUR <span class="t-kiri">KIRI</span><br>UNTUK <span class="t-green">SEMUA ORANG</span>.<span class="t-star">★</span></div>
   </div>
 
   <div class="searchwrap wrap">
@@ -779,24 +770,24 @@
       </a>
     </div>
 
-    <p class="fineprint mono" id="verLine">RUBIK</p>
+    <p class="fineprint mono" id="verLine">beta — not all features are live yet, everything will be updated progressively.<br>vibe coded. ai agent work.</p>
   </div>
 </footer>
 
 <div id="discussView" hidden>
   <div class="wrap">
-    <div class="discuss-art" role="img" aria-label="Discuss.">
+    <div class="discuss-art" role="img" aria-label="Board.">
       <svg viewBox="0 0 640 110" aria-hidden="true">
         <rect x="8" y="8" width="624" height="94" rx="18" fill="#487C46" stroke="#17190f" stroke-width="5"/>
         <path d="M538 70 L564 70 L551 90 Z" fill="#ffffff" stroke="#17190f" stroke-width="4" stroke-linejoin="round"/>
         <rect x="516" y="22" width="96" height="52" rx="16" fill="#ffffff" stroke="#17190f" stroke-width="4"/>
         <circle cx="564" cy="48" r="16" fill="none" stroke="#17190f" stroke-width="3"/>
         <text x="564" y="57" text-anchor="middle" font-family="Archivo, sans-serif" font-size="24" font-weight="900" fill="#17190f">A</text>
-        <text x="32" y="70" font-family="Archivo, sans-serif" font-size="46" font-weight="900" fill="#ffffff">Discuss.</text>
+        <text x="32" y="70" font-family="Archivo, sans-serif" font-size="46" font-weight="900" fill="#ffffff">Board.</text>
       </svg>
     </div>
-    <p class="discuss-desc">gatau ini buat apaan, tinggalkan pesan anonim disini, saran, kritik, unggah koleksi bacaan atau tulisanmu untuk dimuat disini.</p>
-    <p class="discuss-note">Tanpa nama, tanpa login. Pesanmu anonim. Koleksi yang diunggah bakal direview dulu sebelum dinaikkan.</p>
+    <p class="discuss-desc">Posting pesan atau tulisan anonim di sini. Pilih 'Unggah koleksi' untuk berbagi koleksi bacaanmu, bakal direview dulu sebelum naik di Rubik.</p>
+    <p class="discuss-note">Tanpa nama, tanpa login. Pesanmu anonim.</p>
     <form class="discuss-form" id="discussForm">
       <select id="discussType" aria-label="Jenis pesan">
         <option value="saran">Saran</option>
@@ -843,7 +834,7 @@
       </button>
       <button class="tbtn" id="readerHlLib" type="button">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
-        Stabiloku
+        Stabilo
       </button>
     </div>
     <div class="tgroup" id="cleanGroup" hidden>
@@ -917,13 +908,13 @@
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 h12 v18 l-6 -4.5 l-6 4.5 Z"/></svg>
     <span>Bookmark</span>
   </button>
-  <button type="button" class="bn-search active" id="bnSearch" aria-label="Cari">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16 21.5 21.5"/></svg>
+  <button type="button" class="bn-btn active" id="bnSearch" aria-label="Cari">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16 21.5 21.5"/></svg>
     <span>Cari</span>
   </button>
-  <button type="button" class="bn-btn" id="bnDiscuss" aria-label="Discuss">
+  <button type="button" class="bn-btn" id="bnDiscuss" aria-label="Board">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5 a8.5 8.5 0 0 1 -12.4 7.5 L3 21 l2 -5.6 A8.5 8.5 0 1 1 21 11.5 Z"/></svg>
-    <span>Discuss</span>
+    <span>Board</span>
   </button>
   <button type="button" class="bn-btn" id="bnAbout" aria-label="Tentang">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></svg>
@@ -1043,8 +1034,8 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
       html += '<div class="stat" role="listitem"><div class="num">' + countSource(s).toLocaleString('id-ID') + '</div><div class="lbl">' + esc(s) + '</div></div>';
     });
     document.getElementById('statsRow').innerHTML = html;
-    document.getElementById('verLine').textContent =
-      'beta — not all features are live yet, everything will be updated progressively. vibe coded. ai agent work.';
+    document.getElementById('verLine').innerHTML =
+      'beta — not all features are live yet, everything will be updated progressively.<br>vibe coded. ai agent work.';
   })();
 
   /* ---- urutan judul A-Z ---- */
