@@ -48,7 +48,6 @@
   }
   /* latar kuning: elemen aksen kuning jadi hitam/putih supaya kebaca */
   html:not([data-theme="light"]) .beta-tag{color:#000;border-color:#000}
-  html:not([data-theme="light"]) .bn-btn.active, html:not([data-theme="light"]) .bn-btn.active svg{color:#000}
   html:not([data-theme="light"]) .dm-type.kritik{background:#fff;color:#000}
   html:not([data-theme="light"]) .discuss-submit{background:#000;color:#FDF204}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -536,8 +535,8 @@
   .bn-btn svg{flex:none}
   .bn-btn span{font-size:11.5px;font-weight:700;letter-spacing:.02em}
   .bn-btn:hover{color:var(--ink)}
-  .bn-btn.active{color:var(--yellow)}
-  .bn-btn.active svg{color:var(--yellow)}
+  .bn-btn.active{background:#000;color:#FDF204}
+  .bn-btn.active svg{color:#FDF204}
   .bn-btn:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 
   /* ---------- READER FLOW MODE (layar sempit: gulir satu kolom) ---------- */
