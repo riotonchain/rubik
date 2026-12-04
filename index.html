@@ -91,6 +91,12 @@
     margin:14px 0 0;text-align:left;font-size:clamp(16px,2vw,19px);max-width:640px;color:var(--ink);
   }
   .tagline-type{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(20px,6vw,56px);line-height:1.18;text-align:left;color:var(--green-bright);margin:26px 0 0}
+  .archive-card{margin-top:26px;border:2.5px solid var(--ink);border-radius:14px;padding:16px 20px 22px;background:var(--surface)}
+  .archive-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .archive-card-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding-top:8px}
+  .archive-stamp{flex:none;width:56px;height:56px;transform:rotate(-6deg)}
+  .archive-stamp svg{display:block;width:100%;height:auto}
+  .archive-card .tagline-type{margin-top:16px}
   .brand-wrap{display:flex;align-items:center;gap:8px}
   .beta-tag{color:var(--yellow);border:2px solid var(--yellow);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;letter-spacing:.06em}
   .discuss-art{max-width:640px;margin:18px auto 0}
@@ -662,8 +668,21 @@
 
 <div id="homeView">
   <div class="wrap">
-    <div class="tagline-type">AKSES LITERATUR KIRI<br>UNTUK SEMUA ORANG.</div>
-    <p class="tagline"><b>Buku</b>. <b>Zine</b>. <b>Artikel</b>. <b>Pindaian lama</b> yang diperbarui agar lebih mudah dibaca. Cari, baca atau unduh langsung dari satu tempat — <b>tanpa login</b>, <b>tanpa pindah halaman</b>.</p>
+    <div class="archive-card">
+      <div class="archive-card-head">
+        <span class="archive-card-label">Katalog · 1.181 judul · 5 sumber</span>
+        <span class="archive-stamp" role="img" aria-label="Stempel arsip Rubik">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="#D32F2F" stroke-width="3"/>
+            <circle cx="32" cy="32" r="24" fill="none" stroke="#D32F2F" stroke-width="1.5"/>
+            <text x="32" y="29" text-anchor="middle" font-family="Archivo, sans-serif" font-size="12" font-weight="900" fill="#D32F2F">RUBIK</text>
+            <text x="32" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-size="8" font-weight="800" fill="#D32F2F">ARSIP</text>
+          </svg>
+        </span>
+      </div>
+      <div class="tagline-type">AKSES LITERATUR KIRI<br>UNTUK SEMUA ORANG.</div>
+      <p class="tagline"><b>Buku</b>. <b>Zine</b>. <b>Artikel</b>. <b>Pindaian lama</b> yang diperbarui agar lebih mudah dibaca. Cari, baca atau unduh langsung dari satu tempat — <b>tanpa login</b>, <b>tanpa pindah halaman</b>.</p>
+    </div>
   </div>
 
   <div class="searchwrap wrap">
