@@ -155,6 +155,17 @@
   }
 
   /* ---------- CONTINUE READING ---------- */
+  .continue{padding:38px 0 4px}
+  .continue[hidden]{display:none}
+  .continue h2{
+    font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;
+    display:flex;align-items:center;gap:10px;
+  }
+  .continue h2 .bar{width:26px;height:4px;background:var(--green);display:inline-block}
+  .continue-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px;margin-top:16px;
+  }
+
   /* ---------- TRENDING ---------- */
   .trending{padding:38px 0 4px}
   .trending[hidden]{display:none}
@@ -172,9 +183,22 @@
   .trend-row .card{flex:0 0 230px;scroll-snap-align:start}
   .trend-row::-webkit-scrollbar{height:8px}
   .trend-row::-webkit-scrollbar-thumb{background:var(--line-soft);border-radius:99px}
+  .cont-card{
+    border:2px solid var(--line-soft);border-radius:12px;background:var(--surface);
+    padding:16px;display:flex;flex-direction:column;gap:8px;
+  }
+  .cont-card h3{font-size:16.5px;font-weight:800;line-height:1.3;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cont-card .cauthor{font-size:13.5px;color:var(--ink-soft);font-weight:600}
   .pbar{height:7px;border-radius:99px;background:var(--line-soft);overflow:hidden}
   .pbar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .cont-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .cont-pct{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-soft);letter-spacing:.06em}
+  .cont-btn{
+    font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;min-height:40px;
+    border:2px solid var(--green);border-radius:9px;background:var(--green);color:#fff;padding:8px 14px;
+  }
+  .cont-btn:hover{background:var(--green-dark)}
 
   /* ---------- FILTERS ---------- */
   .filters{padding:40px 0 6px}
@@ -478,6 +502,7 @@
   @media (max-width:520px){
     .wrap{padding:0 16px}
     .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+    .continue-grid{grid-template-columns:1fr}
     .card h3{font-size:16px}
     .card-body{padding:14px}
     .tile .big{font-size:52px}
@@ -673,6 +698,11 @@
     <h2><span class="bar" aria-hidden="true"></span>Trending</h2>
     <p class="trend-sub">Pilihan hari ini</p>
     <div class="trend-row" id="trendRow"></div>
+  </section>
+
+  <section class="continue wrap" id="continueSection" hidden aria-label="Terakhir dibaca">
+    <h2><span class="bar" aria-hidden="true"></span>Terakhir dibaca</h2>
+    <div class="continue-grid" id="continueGrid"></div>
   </section>
 </div>
 
@@ -949,6 +979,7 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     if (favs[i]) delete favs[i]; else favs[i] = 1;
     saveFavs();
     syncFavUI(i);
+    renderContinue();
   }
   function favCount(){ return Object.keys(favs).length; }
   function recentCount(){ return Object.keys(progress).length; }
@@ -1216,6 +1247,30 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
   }
 
   /* ---- terakhir dibaca (strip lanjutkan) ---- */
+  var continueSection = document.getElementById('continueSection');
+  var continueGrid = document.getElementById('continueGrid');
+  function renderContinue(){
+    var entries = Object.keys(progress).map(function(k){
+      return { it: DATA[+k], pr: progress[k] };
+    }).filter(function(e){ return e.it; });
+    entries.sort(function(a,b){ return (b.pr.t||0) - (a.pr.t||0); });
+    entries = entries.slice(0, 6);
+    hasContinue = entries.length > 0;
+    if (!entries.length){ syncHomeSections(); return; }
+    continueGrid.innerHTML = entries.map(function(e){
+      var pct = Math.round((e.pr.p || 0) * 100);
+      var label = (e.pr.p || 0) >= 0.99 ? 'Selesai dibaca' : 'Sudah dibaca ' + pct + '%';
+      return '<div class="cont-card">' +
+        '<h3>' + esc(e.it.t) + '</h3>' +
+        (e.it.a ? '<p class="cauthor">' + esc(e.it.a) + '</p>' : '') +
+        '<div class="pbar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="cont-meta"><span class="cont-pct">' + label + '</span>' +
+        '<button type="button" class="cont-btn" data-read="' + e.it.i + '">Lanjutkan</button></div>' +
+      '</div>';
+    }).join('');
+    syncHomeSections();
+  }
+
   function syncFavUI(i){
     var on = isFav(i);
     var btns = document.querySelectorAll('[data-fav="' + i + '"]');
@@ -1425,6 +1480,8 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     var it = DATA[parseInt(b.getAttribute('data-read'), 10)];
     if (it) openReader(it, b);
   }
+  continueGrid.addEventListener('click', handleCardButtons);
+
   /* ---- trending: rotasi harian dari judul-judul kanonik ---- */
   var trendSection = document.getElementById('trendingSection');
   var trendRow = document.getElementById('trendRow');
@@ -1458,10 +1515,12 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     trendRow.innerHTML = pick.map(cardHtml).join('');
     syncHomeSections();
   }
+  var hasContinue = false;
   function syncHomeSections(){
     var hasQ = !!state.q.trim();
     searchResults.hidden = !hasQ;
     trendSection.hidden = hasQ || !trendPool().length;
+    continueSection.hidden = hasQ || !hasContinue;
   }
   if (trendRow) trendRow.addEventListener('click', handleCardButtons);
 
@@ -1875,6 +1934,7 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
     rState.item = null;
     rState.jumpPara = null;
     hideHlFloat();
+    renderContinue();
     renderSearch();
     if (lastOpener && lastOpener.focus) lastOpener.focus();
   }
@@ -2109,6 +2169,7 @@ var TEKS = {"0":1,"1":1,"10":1,"100":1,"1000":1,"1001":1,"1002":1,"1003":1,"1004
 
   renderTrending();
   renderSearch();
+  renderContinue();
   buildCatFilterChips();
   renderSourceSections();
   syncHomeSections();
